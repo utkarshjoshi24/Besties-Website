@@ -1,65 +1,175 @@
-import Image from "next/image";
+"use client";
+
+import { motion } from "framer-motion";
+import { Sparkles, Heart } from "lucide-react";
+import Hero from "@/components/Hero";
+import Timeline from "@/components/Timeline";
+import Scrapbook from "@/components/Scrapbook";
+import Quiz from "@/components/Quiz";
+import SurpriseBox from "@/components/SurpriseBox";
+import MusicPlayer from "@/components/MusicPlayer";
 
 export default function Home() {
+  const scrollToSection = (id) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.js file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <div style={{ minHeight: "100vh", position: "relative" }}>
+      {/* Floating Header Navigation */}
+      <header 
+        style={{
+          position: "fixed",
+          top: "20px",
+          left: "50%",
+          transform: "translateX(-50%)",
+          zIndex: 999,
+          width: "calc(100% - 40px)",
+          maxWidth: "760px",
+        }}
+      >
+        <div 
+          className="glass-panel"
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            padding: "12px 24px",
+            borderRadius: "var(--radius-full)",
+            background: "rgba(255, 255, 255, 0.75)",
+            boxShadow: "0px 10px 30px rgba(140, 112, 111, 0.1)",
+            border: "1.5px solid rgba(255, 255, 255, 0.6)"
+          }}
+        >
+          {/* Logo */}
+          <div 
+            style={{ 
+              display: "flex", 
+              alignItems: "center", 
+              gap: "6px", 
+              cursor: "pointer" 
+            }}
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            <Heart size={18} fill="var(--color-primary)" color="var(--color-primary)" className="animate-pulse" />
+            <span style={{ 
+              fontFamily: "var(--font-display)", 
+              fontWeight: "800", 
+              fontSize: "16px",
+              color: "var(--color-on-surface)",
+              letterSpacing: "-0.01em"
+            }}>
+              GoldenHour.
+            </span>
+          </div>
+
+          {/* Links */}
+          <nav style={{ display: "flex", gap: "16px", alignItems: "center" }}>
+            <span 
+              onClick={() => scrollToSection("timeline-section")}
+              style={{
+                fontFamily: "var(--font-body)",
+                fontSize: "13px",
+                fontWeight: "600",
+                cursor: "pointer",
+                color: "var(--color-on-surface-variant)"
+              }}
+              className="nav-link"
+            >
+              Story
+            </span>
+            <span 
+              onClick={() => scrollToSection("scrapbook-canvas")}
+              style={{
+                fontFamily: "var(--font-body)",
+                fontSize: "13px",
+                fontWeight: "600",
+                cursor: "pointer",
+                color: "var(--color-on-surface-variant)"
+              }}
+              className="nav-link"
+            >
+              Scrapbook
+            </span>
+            <span 
+              onClick={() => scrollToSection("quiz-section")}
+              style={{
+                fontFamily: "var(--font-body)",
+                fontSize: "13px",
+                fontWeight: "600",
+                cursor: "pointer",
+                color: "var(--color-on-surface-variant)"
+              }}
+              className="nav-link"
+            >
+              Quiz
+            </span>
+            
+            <motion.button
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              onClick={() => scrollToSection("surprise-gift")}
+              className="btn-primary"
+              style={{
+                padding: "8px 16px",
+                fontSize: "12px",
+                borderRadius: "var(--radius-full)"
+              }}
+            >
+              <Sparkles size={12} fill="white" /> Surprise
+            </motion.button>
+          </nav>
         </div>
+      </header>
+
+      {/* Main Content Sections */}
+      <main>
+        {/* Hero Banner */}
+        <Hero />
+
+        {/* Milestone Timeline */}
+        <Timeline />
+
+        {/* Memory Board Scrapbook */}
+        <Scrapbook />
+
+        {/* BFF Trivia Quiz */}
+        <Quiz />
+
+        {/* Hidden Surprise Box */}
+        <SurpriseBox />
       </main>
+
+      {/* Footer */}
+      <footer 
+        style={{
+          background: "var(--color-surface-container-highest)",
+          padding: "60px 0 100px 0",
+          textAlign: "center",
+          borderTop: "1px solid rgba(140, 112, 111, 0.1)"
+        }}
+      >
+        <div className="container" style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "16px" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+            <Heart size={20} fill="var(--color-primary)" color="var(--color-primary)" />
+            <span style={{ fontFamily: "var(--font-display)", fontWeight: "800", fontSize: "20px" }}>
+              GoldenHour.
+            </span>
+          </div>
+          <p className="text-body-md" style={{ color: "var(--color-on-surface-variant)", maxWidth: "440px", fontSize: "14px" }}>
+            Made with love for the late night deep talks, laughters, road trips, and an unbreakable bond that will last a lifetime. Happy Best Friend Day! 🌟
+          </p>
+          <span style={{ fontSize: "11px", color: "var(--color-outline)", textTransform: "uppercase", letterSpacing: "0.1em" }}>
+            © {new Date().getFullYear()} Utkarsh Joshi. All rights reserved.
+          </span>
+        </div>
+      </footer>
+
+      {/* Floating Music player widget */}
+      <MusicPlayer />
     </div>
   );
 }
